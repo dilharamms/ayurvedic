@@ -67,6 +67,87 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
+    // --- 2b. Dynamic Randomized Spawning Hero Cards ---
+    const dynamicWidgetsContainer = document.getElementById('dynamic-widgets-container');
+    if (dynamicWidgetsContainer) {
+        // Array of 5 different randomized premium card objects
+        const cardData = [
+            { icon: '🌿', title: 'Pure Extracts', desc: 'In-House Distilled' },
+            { icon: '✨', title: 'Panchakarma', desc: 'Deep Cellular Detox' },
+            { icon: '🧘', title: 'Doshic Harmony', desc: 'Vata Pitta Kapha' },
+            { icon: '🌱', title: '100% Organic', desc: 'Native Cultivated Potency' },
+            { icon: '⭐', title: 'Vaidya Certified', desc: 'Ancient Protocols' }
+        ];
+
+        // Create 2 independent floating widget DOM elements to cycle around the image
+        const numActiveWidgets = 2;
+        const widgets = [];
+
+        for (let i = 0; i < numActiveWidgets; i++) {
+            const widgetEl = document.createElement('div');
+            widgetEl.className = 'floating-widget';
+            dynamicWidgetsContainer.appendChild(widgetEl);
+            widgets.push(widgetEl);
+            
+            // Start cycles with staggered delays so they don't pop up simultaneously
+            setTimeout(() => cycleWidget(widgetEl, i), i * 2000 + 500);
+        }
+
+        function cycleWidget(widgetEl, index) {
+            // Pick a random card from the 5 options
+            const randomCard = cardData[Math.floor(Math.random() * cardData.length)];
+            
+            // Populate inner layout
+            widgetEl.innerHTML = `
+                <div class="widget-icon">${randomCard.icon}</div>
+                <div class="widget-text">
+                    <h5>${randomCard.title}</h5>
+                    <p>${randomCard.desc}</p>
+                </div>
+            `;
+
+            // Calculate randomized safe positions around the central plant image
+            // Let widget 0 spawn predominantly on the left/top-left area, widget 1 on the right/bottom-right area
+            let randomX, randomY;
+            if (index === 0) {
+                // Left zone: X from 0% to 25%, Y from 10% to 75%
+                randomX = Math.floor(Math.random() * 26);
+                randomY = Math.floor(Math.random() * 66) + 10;
+            } else {
+                // Right zone: X from 65% to 85%, Y from 15% to 80%
+                randomX = Math.floor(Math.random() * 21) + 65;
+                randomY = Math.floor(Math.random() * 66) + 15;
+            }
+
+            widgetEl.style.left = `${randomX}%`;
+            widgetEl.style.top = `${randomY}%`;
+
+            // Force reflow/apply slightly randomized animation delays or depth
+            widgetEl.style.transitionDelay = '0s';
+            
+            // Trigger Fade-In & Popup Scale
+            setTimeout(() => {
+                widgetEl.classList.add('visible');
+            }, 100);
+
+            // Let it float visible for random duration between 3.5s and 5s
+            const floatDuration = Math.floor(Math.random() * 1500) + 3500;
+            
+            setTimeout(() => {
+                // Trigger Fade-Away
+                widgetEl.classList.remove('visible');
+                
+                // Wait while hidden before respawning in a fresh random location with fresh content
+                const hiddenDuration = Math.floor(Math.random() * 1000) + 1000;
+                setTimeout(() => {
+                    cycleWidget(widgetEl, index);
+                }, hiddenDuration);
+
+            }, floatDuration);
+        }
+    }
+
+
     // --- 3. Treatments Carousel Functionality ---
     const track = document.getElementById('carousel-track');
     const cards = Array.from(document.querySelectorAll('.treatment-card'));

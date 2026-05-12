@@ -420,57 +420,60 @@ h1, h2, h3, h4, h5, h6 {
   transform-origin: bottom center;
 }
 
-/* Floating interactive feature widgets */
+/* Dynamic randomized feature widgets container */
+#dynamic-widgets-container {
+  position: absolute;
+  inset: -50px;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .floating-widget {
   position: absolute;
   background: var(--bg-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  padding: 16px 24px;
+  padding: 14px 22px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow: var(--shadow-lg);
   display: flex;
   align-items: center;
-  gap: 14px;
-  z-index: 3;
-  transition: var(--transition-normal);
+  gap: 12px;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: scale(0.6) translateY(20px);
+  will-change: opacity, transform, left, top;
 }
 
-.widget-left {
-  top: 20%;
-  left: -20px;
-  transform: translateZ(90px);
-  animation: floatWidget 4s infinite alternate ease-in-out 1s;
-}
-
-.widget-right {
-  bottom: 15%;
-  right: -10px;
-  transform: translateZ(120px);
-  animation: floatWidget 4s infinite alternate ease-in-out 2s;
+.floating-widget.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0px);
 }
 
 .widget-icon {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-full);
   background-color: var(--accent-light);
   color: var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  flex-shrink: 0;
 }
 
 .widget-text h5 {
-  font-size: 1rem;
+  font-size: 0.95rem;
   margin-bottom: 2px;
+  color: var(--text-primary);
 }
 
 .widget-text p {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-light);
+  margin: 0;
 }
 
 /* Treatments Carousel Section */
