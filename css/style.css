@@ -1186,38 +1186,90 @@ textarea.form-control {
 }
 
 @media (max-width: 767px) {
-  .header .navbar { padding: 0 20px; }
+  .header .navbar { padding: 0 16px; height: 70px; }
+  .header.scrolled .navbar { height: 60px; }
+  .brand-logo { font-size: 1.4rem; }
+  
   .nav-links {
     position: fixed;
-    top: 80px;
-    left: 24px;
-    right: 24px;
+    top: 75px;
+    left: 16px;
+    right: 16px;
     background: white;
-    padding: 32px;
+    padding: 24px;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     opacity: 0;
     pointer-events: none;
     transition: var(--transition-fast);
+    z-index: 1001;
+    border: 1px solid rgba(0,0,0,0.05);
   }
   .nav-links.active {
     opacity: 1;
     pointer-events: auto;
   }
-  .mobile-toggle { display: block; }
+  .mobile-toggle { display: block; font-size: 1.4rem; }
   
-  .hero-title { font-size: 2.5rem; }
-  .botanical-wrapper { width: 320px; height: 320px; }
-  .plant-glow-ring { width: 280px; height: 280px; }
-  .widget-left, .widget-right { display: none; }
+  .hero { padding-top: 130px; padding-bottom: 60px; }
+  .hero-title { font-size: 2.35rem; margin-bottom: 16px; }
+  .hero-desc { font-size: 1.05rem; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; margin-top: 40px; padding-top: 30px; }
+  .stat-item h4 { font-size: 1.6rem; }
   
-  .products-grid { grid-template-columns: 1fr; }
-  .intl-features { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
+  .hero-visual { height: 360px; }
+  .botanical-wrapper { width: 280px; height: 280px; }
+  .plant-glow-ring { width: 240px; height: 240px; }
+  
+  /* Scale dynamic randomized cards smoothly for small viewports */
+  .floating-widget {
+    padding: 8px 14px;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+    max-width: 160px;
+  }
+  .widget-icon { width: 32px; height: 32px; font-size: 1rem; }
+  .widget-text h5 { font-size: 0.85rem; }
+  .widget-text p { font-size: 0.65rem; }
+  
+  .treatments, .products, .international, .consultation { padding: 60px 0; }
+  .section-title { font-size: 2rem; }
+  .section-header { margin-bottom: 40px; }
+  
+  .treatment-card { flex: 0 0 82vw; height: auto; min-height: 450px; }
+  .treatment-info { padding: 24px; }
+  .treatment-info h3 { font-size: 1.3rem; }
+  
+  .products-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
+  .product-card { padding: 24px; }
+  .product-img-box { height: 220px; }
+  
+  .intl-grid { margin-top: 30px; gap: 40px; }
+  .intl-features { grid-template-columns: 1fr; gap: 20px; }
+  .intl-feature-card { padding: 24px; }
+  .intl-image-box { height: 300px; }
+  
+  .form-grid { grid-template-columns: 1fr; gap: 16px; }
   .form-group.full-width { grid-column: span 1; }
-  .form-wrapper { padding: 32px 20px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .form-wrapper { padding: 28px 16px; }
+  .form-control { padding: 12px 16px; font-size: 0.95rem; }
+  
+  .footer { padding-top: 60px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 40px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  
+  .modal-content { padding: 24px; width: 95%; }
+  .modal-body h3 { font-size: 1.4rem; }
+}
+
+@media (max-width: 479px) {
+  /* Ultra-small phones tailoring */
+  .header .navbar { padding: 0 12px; }
+  #nav-cta { padding: 8px 14px; font-size: 0.85rem; }
+  .hero-title { font-size: 2rem; }
+  .treatment-card { flex: 0 0 88vw; }
+  .btn { padding: 12px 24px; font-size: 0.95rem; }
 }
